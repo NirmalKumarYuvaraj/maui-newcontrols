@@ -1,0 +1,25 @@
+<ContentPage x:Class="AutoCompleteTextView.MainPage"
+             xmlns:controls="clr-namespace:AutoCompleteTextView.Controls">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,20" Spacing="16">
+
+            <Label Text="Fruits (string items)" FontAttributes="Bold" />
+            <controls:AutoCompleteTextView x:Name="FruitBox"
+                                       Placeholder="Type a fruit"
+                                       SelectionChanged="OnFruitSelectionChanged" />
+            <Label x:Name="FruitSelection" Text="Selected: (none)" />
+
+            <Label Text="Countries (objects, DisplayMemberPath=Name)" FontAttributes="Bold" />
+            <controls:AutoCompleteTextView x:Name="CountryBox"
+                                       Placeholder="Type a country"
+                                       DisplayMemberPath="Name"
+                                       Threshold="2"
+                                       SelectionChanged="OnCountrySelectionChanged" />
+            <Label x:Name="CountrySelection" Text="Selected: (none)" />
+
+            <Button Text="Add 'Avocado' to fruits" Clicked="OnAddFruitClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
